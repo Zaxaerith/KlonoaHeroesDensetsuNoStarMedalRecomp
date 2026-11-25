@@ -7,9 +7,12 @@ param(
 
 . "$PSScriptRoot\common.ps1"
 
-$Exe = Join-Path $ProjectRoot 'build\host\KlonoaHeroesDensetsuNoStarMedalRecomp.exe'
-if (-not (Test-Path -LiteralPath $Exe)) {
-    throw "Host executable not found: $Exe. Build the Release target first."
+$Exe = @(
+    (Join-Path $ProjectRoot 'build\KlonoaHeroesDensetsuNoStarMedalRecomp.exe'),
+    (Join-Path $ProjectRoot 'build\host\KlonoaHeroesDensetsuNoStarMedalRecomp.exe')
+) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+if (-not $Exe) {
+    throw "Host executable not found under build\ or build\host\. Build the Release target first."
 }
 
 $TmpRoot = Join-Path $ProjectRoot '.tmp'

@@ -44,3 +44,44 @@ resize_view = false
 
 [audio]
 shadow = false
+
+# Sound/BGM engine sub-command table (49 abs32 Thumb pointers, 0x08252750..0x08252814),
+# referenced via the 23-entry pointer index at 0x08252814 in 0x08050BC0 -> bl 0x080671D8.
+[[jump_table]]
+addr = 0x08252750
+stride = 4
+count = 49
+format = "abs32"
+entries_mode = "auto"
+name = "bgm_subcmd_table_08252750"
+note = "49 abs32 Thumb handlers (0x0804F910..0x08050B80) dispatched via 0x08050BC0"
+
+# Adjoining BGM condition/voice dispatch table (22 abs32 Thumb pointers, 0x08252870..0x082528C8),
+# dispatched via 0x080510B4 / 0x08051116 -> bl 0x080671E8.
+[[jump_table]]
+addr = 0x08252870
+stride = 4
+count = 22
+format = "abs32"
+entries_mode = "auto"
+name = "bgm_voice_table_08252870"
+note = "22 abs32 Thumb handlers (0x08050E84..0x08050FD0) adjoining 0x08252750"
+
+# M4A/sequencer track command table (36 abs32 Thumb pointers = mov r1,#0x24 at 0x080654A2),
+# spanning 0x0806AB88..0x0806AC18 (covers 0x08065438..0x08066664 and interior bl returns).
+[[jump_table]]
+addr = 0x0806AB88
+stride = 4
+count = 36
+format = "abs32"
+entries_mode = "auto"
+name = "m4a_track_cmd_table_0806AB88"
+note = "36 abs32 Thumb handlers (0x24 count @ 0x080654A2), covers [0x08065438, 0x0806563E] misses"
+
+# Timer/IRQ audio callback literal 0x0804F8AD loaded in 0x0804F8D8 and 0x0804F924 -> bl 0x08054CF8.
+[[extra_func]]
+addr = 0x0804F8AC
+mode = "thumb"
+name = "bgm_timer_callback_0804F8AC"
+note = "Callback 0x0804F8AD registered via 0x0804F8D8 / 0x0804F924 -> 0x08054CF8"
+
