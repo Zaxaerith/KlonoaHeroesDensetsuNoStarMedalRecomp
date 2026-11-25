@@ -1,0 +1,46 @@
+[game]
+name = "Klonoa Heroes: Densetsu no Star Medal"
+short_name = "klonoa_heroes"
+
+[program]
+name = "Klonoa Heroes: Densetsu no Star Medal (Japan)"
+id = "AK7J"
+load_address = 0x08000000
+size = 0x01000000
+entry_pc = 0x08000000
+# Omit codegen_shards so gbarecomp v0.4.1 selects an adaptive power-of-two shard count (2..64).
+static_resume_all = true
+
+[identity]
+sha1 = "323465c8a36517a1e8b0dde2d500bbcd4c396d4e"
+md5 = "46d2a77e4fd8429e6b7bf79c0679770e"
+# sha256 = "cb3ff23fc56440efa97321a2cb93a87aacf05ae4214527972af3ce0f29834e63"
+
+[rom]
+path = "Klonoa Heroes - Densetsu no Star Medal (Japan).gba"
+sha1 = "323465c8a36517a1e8b0dde2d500bbcd4c396d4e"
+sha256 = "cb3ff23fc56440efa97321a2cb93a87aacf05ae4214527972af3ce0f29834e63"
+crc32 = 0xE7EADDCC
+
+[bios]
+sha1 = "300c20df6731a33952ded8c436f7f186d25d3492"
+hle = false
+skip_intro = false
+
+[save]
+# Chip signature "EEPROM_V122" at 0x6AB04; pinned to 64 Kbit (8192 bytes, 14-bit addressing)
+# matching gbarecomp v0.4.1 SaveType::EEPROM default.
+type = "eeprom"
+size = 8192
+path = "saves/klonoa_heroes_jp.sav"
+
+[runtime]
+window_title = "KlonoaHeroesDensetsuNoStarMedalRecomp"
+
+[video]
+screen = "raw"
+view_width = 240
+resize_view = false
+
+[audio]
+shadow = false

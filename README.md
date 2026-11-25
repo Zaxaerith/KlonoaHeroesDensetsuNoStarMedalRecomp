@@ -1,0 +1,46 @@
+# KlonoaHeroesDensetsuNoStarMedalRecomp
+
+Static GBA recompilation of **Klonoa Heroes: Densetsu no Star Medal (Japan, AK7J)** using [GBARecomp](https://github.com/mstan/gbarecomp) (`v0.4.1`) and [recomp-ui](https://github.com/mstan/recomp-ui).
+
+Supply your own legally obtained Japan cartridge ROM and retail GBA BIOS via the unified `recomp-ui` launcher or CLI. No ROMs, BIOS dumps, saves, or generated C++ files are included in this repository.
+
+## Required Private Inputs
+
+| Input | Identity | Bytes | SHA-1 |
+| --- | --- | ---: | --- |
+| ROM | `Klonoa Heroes - Densetsu no Star Medal (Japan).gba` (`KLONOAHEROES`, `AK7J`/`AF`) | 16,777,216 | `323465c8a36517a1e8b0dde2d500bbcd4c396d4e` |
+| BIOS | Retail GBA BIOS | 16,384 | `300c20df6731a33952ded8c436f7f186d25d3492` |
+
+- ROM CRC32: `0xE7EADDCC`
+- ROM MD5: `46d2a77e4fd8429e6b7bf79c0679770e`
+- ROM SHA-256: `cb3ff23fc56440efa97321a2cb93a87aacf05ae4214527972af3ce0f29834e63`
+- Save signature: `EEPROM_V122` at `0x6AB04` (`gbarecomp` `v0.4.1` `EEPROM` / `8192` B, 64 Kbit; native save path: `saves/klonoa_heroes_jp.sav`)
+
+## Repository Layout
+
+- `gbarecomp/` — Pinned GBARecomp submodule (`v0.4.1`, `c1a5fda36fb41c2fcba6c901692006ac69d50555`)
+- `recomp-ui/` — Pinned recomp-ui launcher submodule (`70f4e015b434a1b46a657474e207c17c925f5a37`)
+- `game.toml` — ROM/BIOS identity, recompiler & runtime config
+- `recomp/player.toml` — Path-free runtime defaults (`240×160` native view)
+- `src/main.cpp`, `src/game_launcher_boot.cpp` — Thin Win32/SDL2 host & launcher seam
+- `src/gen/` — Git-ignored codegen output (`cart/` and `bios/`)
+- `tools/` — PowerShell regeneration, build, launch, manual coverage capture, and release audit scripts
+
+## Build & Codegen (Developer)
+
+1. Clone with submodules (`git clone --recurse-submodules ...`).
+2. Generate cartridge and BIOS C++ into `src/gen/` with `./tools/regen.ps1` (or `gba_recompile-core.exe`).
+3. Configure and build with CMake + Ninja + MinGW-w64 + SDL2 (or `./tools/build-host.ps1`).
+4. Launch with `Play.cmd` or `./tools/run-host.ps1` (or select ROM/BIOS directly in the `recomp-ui` launcher).
+
+## Contributing Coverage Captures
+
+Run a normal windowed play session with automatic coverage JSON export to `.tmp/manual_captures/`:
+
+```powershell
+.\tools\play_capture.ps1
+# Or skip the launcher and launch directly:
+.\tools\play_capture.ps1 -NoLauncher -Bios "path\to\gba_bios.bin"
+```
+
+After closing the game window, the script prints `self_heal_coverage`, `distinct_misses`, `interpreted_insns`, and `jump_table_candidate_regions` so verified ROM jump tables can be added to `game.toml`.

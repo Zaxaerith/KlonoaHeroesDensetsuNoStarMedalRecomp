@@ -1,0 +1,14 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Klonoa Heroes: Densetsu no Star Medal",
+  "system": "GBA",
+  "type": "recomp",
+  "toolchain": "gbarecomp",
+  "status": "exploring",
+  "project": "KlonoaHeroesDensetsuNoStarMedalRecomp",
+  "original": {
+    "region": "Japan",
+    "serial": "AK7J",
+    "sha1": "323465c8a36517a1e8b0dde2d500bbcd4c396d4e"
+  }
+}
