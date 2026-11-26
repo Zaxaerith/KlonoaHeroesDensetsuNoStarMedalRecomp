@@ -4,6 +4,16 @@ Static GBA recompilation of **Klonoa Heroes: Densetsu no Star Medal (Japan, AK7J
 
 Supply your own legally obtained Japan cartridge ROM and retail GBA BIOS via the unified `recomp-ui` launcher or CLI. No ROMs, BIOS dumps, saves, or generated C++ files are included in this repository.
 
+## Current Verification Status (M4)
+
+- **Codegen coverage**: `24,520` cartridge functions (`81` ARM / `24,439` Thumb across `16` adaptive shards) + `735` BIOS functions, backed by `9` byte-verified `[[jump_table]]` entries, `1` `[[extra_func]]` callback, and `126` auto-detected jump tables (`2,531` targets) in [game.toml](game.toml).
+- **100% Static Execution (`FULLY_STATIC`)**: `0` distinct misses, `0` interpreted guest instructions, and `0` unimplemented opcodes across:
+  - Opening movie, title screen, new-game naming/world entry (`3,450` frames)
+  - 64 Kbit EEPROM (`8,192` bytes, `EEPROM_V122`) save write (`2,700` frames) & cold-boot Continue reload (`1,260` / `1,700` frames)
+  - Stage 1 field exploration and combat actions (`3,600` frames)
+  - Windowed audio playback (`300` frames at `~59.9 FPS`, `0.0 ms` audio dry/dropped)
+- **ROM-free Setup Pack CI**: [.github/workflows/release.yml](.github/workflows/release.yml) provides manual `workflow_dispatch` builds (`klonoa-heroes-setup-pack-v<version>-windows-x64.zip`).
+
 ## Required Private Inputs
 
 | Input | Identity | Bytes | SHA-1 |

@@ -85,3 +85,71 @@ mode = "thumb"
 name = "bgm_timer_callback_0804F8AC"
 note = "Callback 0x0804F8AD registered via 0x0804F8D8 / 0x0804F924 -> 0x08054CF8"
 
+# Actor/object descriptor table (182 records * 12 bytes, 0x08068720..0x08068FA8,
+# followed by 0x00000000 0x60210000 at 0x08068FA8):
+# +0x00 = tick/update handler (0x08027C36 -> bl 0x080671DC),
+# +0x04 = init/ctor handler (0x08027C6E / 0x08027C8E -> bl 0x080671DC).
+[[jump_table]]
+addr = 0x08068720
+stride = 12
+count = 182
+format = "abs32"
+entries_mode = "auto"
+name = "actor_tick_table_08068720"
+note = "182 actor tick callbacks at +0x00 of 12-byte table 0x08068720..0x08068FA8"
+
+[[jump_table]]
+addr = 0x08068724
+stride = 12
+count = 182
+format = "abs32"
+entries_mode = "auto"
+name = "actor_init_table_08068724"
+note = "182 actor init callbacks at +0x04 of 12-byte table 0x08068720..0x08068FA8 (covers 0x08019050, 0x0801FDDC)"
+
+# Action/combat sub-table body (117 abs32 Thumb pointers, 0x08251188..0x0825135C),
+# indexed via outer pointer table 0x0825135C[1..3] at 0x080320E6 -> bl 0x080671E0
+# after a 3-word null gap (0x0825117C..0x08251184) following auto_jt 0x08251074.
+[[jump_table]]
+addr = 0x08251188
+stride = 4
+count = 117
+format = "abs32"
+entries_mode = "auto"
+name = "action_subtable_08251188"
+note = "117 abs32 Thumb handlers (covers 0x08030964, 0x08031370, 0x08031770, 0x080319BC, 0x08031AC4, 0x08031AE4)"
+
+# Companion 6-entry handler table (0x08251370..0x08251388), dispatched at 0x080343B2 -> bl 0x080671D8.
+[[jump_table]]
+addr = 0x08251370
+stride = 4
+count = 6
+format = "abs32"
+entries_mode = "auto"
+name = "action_aux_table_08251370"
+note = "6 abs32 Thumb handlers (0x080342C4..0x08034374) dispatched via 0x080343B2"
+
+# Enemy/entity state sub-command tables (95 abs32 Thumb pointers, 0x08251EE0..0x0825205C),
+# indexed by 0x08046242 (0x08251EE0), 0x080463A2 (0x08251EE8), 0x08046966 (0x08251EF0),
+# 0x0804777C (0x08251F3C), and 0x080478DA..0x080480BE.
+[[jump_table]]
+addr = 0x08251EE0
+stride = 4
+count = 95
+format = "abs32"
+entries_mode = "auto"
+name = "entity_subcmd_table_08251EE0"
+note = "95 abs32 Thumb handlers (0x080461B4..0x080480A4) preceding 0x0825205C"
+
+# Enemy/entity primary state table (13 entries, 0x0825205C..0x08252090; slot [0]=NULL,
+# slots [1..12]=abs32 Thumb), dispatched at 0x080480F2 -> bl 0x080671DC before auto_jt 0x08252090.
+[[jump_table]]
+addr = 0x0825205C
+stride = 4
+count = 13
+format = "abs32"
+entries_mode = "auto"
+name = "entity_state_table_0825205C"
+note = "13-slot table (slot 0 NULL, slots 1..12 Thumb; covers 0x08046240, 0x080463A0, 0x08047778)"
+
+
